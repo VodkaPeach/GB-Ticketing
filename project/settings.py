@@ -129,3 +129,5 @@ DATABASES = {
 # TODO_ALLOW_FILE_ATTACHMENTS = True
 # TODO_LIMIT_FILE_ATTACHMENTS = [".jpg", ".gif", ".png", ".csv", ".pdf"]
 # TODO_GROUPS_MODEL = ""
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
