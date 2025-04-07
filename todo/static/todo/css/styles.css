@@ -1,0 +1,9 @@
+label {
+	display: block;
+	font-weight: bold;
+}
+.sidebar-nav {
+	margin-top: 20px;
+	padding: 0;
+	list-style: none;
+  }
