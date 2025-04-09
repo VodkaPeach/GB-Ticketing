@@ -55,16 +55,13 @@ class LockedAtomicTransaction(Atomic):
 class EquipmentList(models.Model):
     name = models.CharField(max_length=60)
     slug = models.SlugField(default="")
-    group = models.ForeignKey(Group, on_delete=models.CASCADE)
     def __str__(self):
         return self.name
 
     class Meta:
         ordering = ["name"]
         verbose_name_plural = "Equipment Lists"
-
-        # Prevents (at the database level) creation of two lists with the same slug in the same group
-        unique_together = ("group", "slug")
+        
 
 class Equipment(models.Model):
     name = models.CharField(max_length=255)

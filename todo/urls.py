@@ -12,6 +12,8 @@ urlpatterns = [
     path("reorder_tasks/", views.reorder_tasks, name="reorder_tasks"),
     # Allow users to post tasks from outside django-todo (e.g. for filing tickets - see docs)
     path("ticket/add/", views.external_add, name="external_add"),
+    # View all equipments
+    path("equipments/", views.list_equipments, name="equipments"),
     # Three paths into `list_detail` view
     path("mine/", views.list_detail, {"list_slug": "mine"}, name="mine"),
     path(
@@ -45,5 +47,12 @@ urlpatterns.extend(
         path("delete/<int:task_id>/", views.delete_task, name="delete_task"),
         path("search/", views.search, name="search"),
         path("import_csv/", views.import_csv, name="import_csv"),
+        path("import_equipment_csv/", views.import_equipment_csv, name="import_equipment_csv"),
     ]
 )
+
+urlpatterns += [
+    path('equipment/add/', views.EquipmentCreateView.as_view(), name='equipment_add'),
+    path('equipment/<int:pk>/edit/', views.EquipmentUpdateView.as_view(), name='equipment_edit'),
+    path('equipment/<int:pk>/delete/', views.EquipmentDeleteView.as_view(), name='equipment_delete'),
+]

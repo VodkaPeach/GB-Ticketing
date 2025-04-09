@@ -1,0 +1,10 @@
+{% extends "todo/base.html" %}
+{% block content %}
+  <h2>{{ view.object.pk|yesno:"Edit Equipment,Add Equipment" }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'todo:equipments' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+{% endblock %}

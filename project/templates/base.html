@@ -45,6 +45,7 @@
             {% if user.is_authenticated %}
               <li class="nav-item"><a href="{% url 'todo:lists' %}" class="nav-link">To-do Lists</a></li>
               <li class="nav-item"><a href="{% url 'todo:mine' %}" class="nav-link">My Tasks</a></li>
+              <li class="nav-item"><a href="{% url 'todo:equipments' %}" class="nav-link">Equipments</a></li>
               <li class="nav-item">
                 <a href="#" class="nav-link" onclick="document.getElementById('logout-form').submit();">Log Out</a>
                 <form id="logout-form" method="post" action="{% url 'logout' %}" style="display: none;">

@@ -1,7 +1,23 @@
 from django import forms
 from django.contrib.auth.models import Group
 from django.forms import ModelForm
-from todo.models import Task, TaskList
+from todo.models import Task, TaskList, Equipment, EquipmentList
+
+class AddEquipmentListForm(ModelForm):
+    def __init__(self, user, *args, **kwargs):
+        super(AddEquipmentListForm, self).__init__(*args, **kwargs)
+
+    class Meta:
+        model = EquipmentList
+        exclude = []
+
+class AddEquipmentForm(ModelForm):
+    def __init__(self, user, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+    class Meta:
+        model = Equipment
+        exclude = []
 
 
 class AddTaskListForm(ModelForm):

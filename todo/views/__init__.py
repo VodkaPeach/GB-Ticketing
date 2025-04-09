@@ -10,3 +10,6 @@ from todo.views.reorder_tasks import reorder_tasks  # noqa: F401
 from todo.views.search import search  # noqa: F401
 from todo.views.task_detail import task_detail  # noqa: F401
 from todo.views.toggle_done import toggle_done  # noqa: F401
+from todo.views.import_equipment_csv import import_equipment_csv
+from todo.views.list_equipments import list_equipments
+from todo.views.equipment import EquipmentCreateView, EquipmentDeleteView, EquipmentUpdateView
