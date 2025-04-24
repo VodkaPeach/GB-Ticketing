@@ -27,6 +27,7 @@
       <table class="table" id="tasktable">
         <tr class="nodrop">
           <th>Task</th>
+          <th>Equipment</th>
           <th>Created</th>
           <th>Due on</th>
           <th>Owner</th>
@@ -39,6 +40,9 @@
             <td>
                 <a href="{% url 'todo:task_detail' task.id %}">{{ task.title|truncatewords:10 }}</a>
             </td>
+            <td>
+              <span>{{ task.equipment|truncatewords:10 }}</span>
+          </td>
             <td>
                 {{ task.created_date|date:"m/d/Y" }}
             </td>

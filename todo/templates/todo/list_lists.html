@@ -3,7 +3,7 @@
 {% block title %}{{ list_title }} Todo Lists{% endblock %}
 
 {% block content %}
-  <h1>Todo Lists</h1>
+  <h1>Work Order Lists</h1>
 
   <p>{{ task_count }} tasks in {{ list_count }} list{{ list_count|pluralize }}</p>
 
@@ -23,7 +23,7 @@
   <div class="mt-3">
     
     {% if user.is_staff %}
-      <a href="{% url 'todo:add_list' %}" class="btn btn-primary">Create new todo list</a>
+      <a href="{% url 'todo:add_list' %}" class="btn btn-primary">Create new work order list</a>
     {% else %}
       <a href="" class="btn btn-primary disabled">If you were staff, you could create a new list</a>
     {% endif %}

@@ -93,6 +93,7 @@ class TaskList(models.Model):
 
 
 class Task(models.Model):
+    equipment = models.ForeignKey('Equipment', null=True, blank=True, on_delete=models.CASCADE, related_name='tasks')
     title = models.CharField(max_length=140)
     task_list = models.ForeignKey(TaskList, on_delete=models.CASCADE, null=True)
     created_date = models.DateField(default=timezone.now, blank=True, null=True)

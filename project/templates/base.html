@@ -43,7 +43,7 @@
         <div class="collapse navbar-collapse" id="navbarCollapse">
           <ul class="navbar-nav mr-auto">
             {% if user.is_authenticated %}
-              <li class="nav-item"><a href="{% url 'todo:lists' %}" class="nav-link">To-do Lists</a></li>
+              <li class="nav-item"><a href="{% url 'todo:lists' %}" class="nav-link">Work Order Lists</a></li>
               <li class="nav-item"><a href="{% url 'todo:mine' %}" class="nav-link">My Tasks</a></li>
               <li class="nav-item"><a href="{% url 'todo:equipments' %}" class="nav-link">Equipments</a></li>
               <li class="nav-item">
@@ -54,7 +54,8 @@
             </li>
               {# Simulate external user adding ticket #}
               <li class="nav-item"><a href="{% url 'todo:external_add' %}" class="nav-link">File Ticket</a></li>
-              <li class="nav-item"><a href="{% url 'todo:import_csv' %}" class="nav-link">Import</a></li>
+              <li class="nav-item"><a href="{% url 'todo:import_csv' %}" class="nav-link">Import Work Order</a></li>
+              <li class="nav-item"><a href="{% url 'todo:import_equipment_csv' %}" class="nav-link">Import Equipment</a></li>
 
             {% else %}
               <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Log In</a></li>

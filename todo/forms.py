@@ -59,6 +59,13 @@ class AddEditTaskForm(ModelForm):
         }
         self.fields["task_list"].value = kwargs["initial"]["task_list"].id
 
+    equipment = forms.ModelChoiceField(
+        queryset=Equipment.objects.all(),
+        required=False,
+        widget=forms.Select(attrs={"class": "custom-select mb-1"}),
+        empty_label="Select Equipment"
+    )
+
     due_date = forms.DateField(widget=forms.DateInput(attrs={"type": "date"}), required=False)
 
     title = forms.CharField(widget=forms.widgets.TextInput())
@@ -83,6 +90,12 @@ class AddExternalTaskForm(ModelForm):
     title = forms.CharField(widget=forms.widgets.TextInput(attrs={"size": 35}), label="Summary")
     note = forms.CharField(widget=forms.widgets.Textarea(), label="Problem Description")
     priority = forms.IntegerField(widget=forms.HiddenInput())
+    equipment = forms.ModelChoiceField(
+        queryset=Equipment.objects.all(),
+        required=False,
+        widget=forms.Select(attrs={"class": "custom-select mb-3"}),
+        empty_label="Select Equipment"
+    )
 
     class Meta:
         model = Task

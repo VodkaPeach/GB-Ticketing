@@ -6,7 +6,7 @@ import logging
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 
-from todo.models import Task, TaskList
+from todo.models import Task, TaskList, Equipment
 
 log = logging.getLogger(__name__)
 
@@ -45,6 +45,7 @@ class CSVImporter:
             "Title",
             "Group",
             "Task List",
+            "Equipment"
             "Created By",
             "Created Date",
             "Due Date",
@@ -74,6 +75,7 @@ class CSVImporter:
                 )
                 due_date = newrow.get("Due Date") if newrow.get("Due Date") else None
                 priority = newrow.get("Priority") if newrow.get("Priority") else None
+                equipment = newrow.get("Equipment") if newrow.get("Equipment") else None
 
                 obj, created = Task.objects.update_or_create(
                     created_by=newrow.get("Created By"),
@@ -86,6 +88,7 @@ class CSVImporter:
                         "due_date": due_date,
                         "note": newrow.get("Note"),
                         "priority": priority,
+                        "equipment": equipment,
                     },
                 )
                 self.upsert_count += 1
@@ -141,6 +144,17 @@ class CSVImporter:
             target_group = None
 
         # #######################
+        # If specified, equipment must exist
+        equipment = None  # Perfectly valid
+        if row.get("Equipment"):
+            equip = Equipment.objects.get(name=row.get("Equipment"))
+            if equip.exists():
+                equipment = equip
+            else:
+                msg = f"Missing or invalid task assignee {row.get('Equipment')}"
+                row_errors.append(msg)
+
+        # #######################
         # Task creator must be in the target group
         if creator and target_group not in creator.groups.all():
             msg = f"{creator} is not in group {target_group}"
@@ -180,6 +194,9 @@ class CSVImporter:
         row["Group"] = target_group
         if assignee:
             row["Assigned To"] = assignee
+        
+        if equipment:
+            row["Equipment"] = equipment
 
         # Set Completed
         row["Completed"] = row["Completed"] == "Yes"

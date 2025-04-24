@@ -60,6 +60,9 @@
           </form>
         </li>
         <li class="list-group-item">
+          <strong>Related Equipment:</strong> {{ task.equipment }}
+        </li>
+        <li class="list-group-item">
           <strong>Assigned to:</strong>
           {% if task.assigned_to %} {{ task.assigned_to.get_full_name }} {% else %} Anyone {% endif %}
         </li>
