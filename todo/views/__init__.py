@@ -13,3 +13,4 @@ from todo.views.toggle_done import toggle_done  # noqa: F401
 from todo.views.import_equipment_csv import import_equipment_csv
 from todo.views.list_equipments import list_equipments
 from todo.views.equipment import EquipmentCreateView, EquipmentDeleteView, EquipmentUpdateView
+from todo.views.task_parts import inventree_part_search, get_inventree_token, add_task_part, delete_task_part, get_task_parts, get_stock_id, issue_task_parts, get_task_parts_history

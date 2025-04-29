@@ -209,3 +209,32 @@ class Attachment(models.Model):
 
     def __str__(self):
         return f"{self.task.id} - {self.file.name}"
+    
+
+class TaskPart(models.Model):
+    task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="parts")
+    part_id = models.IntegerField()  # InvenTree Part ID
+    part_name = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    available_stock = models.IntegerField()
+    quantity_needed = models.IntegerField()
+
+    added_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.part_name} (ID {self.part_id}) for Task {self.task.id}"
+
+class IssuedPart(models.Model):
+    task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name="issued_parts")
+    part_id = models.IntegerField()  # InvenTree Part ID
+    part_name = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    quantity = models.IntegerField()
+    issued_at = models.DateTimeField(auto_now_add=True)
+    issued_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        related_name="part_issued_by",
+        on_delete=models.CASCADE,
+    )

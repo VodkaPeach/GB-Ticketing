@@ -49,6 +49,11 @@ class AttachmentAdmin(admin.ModelAdmin):
     list_display = ("task", "added_by", "timestamp", "file")
     autocomplete_fields = ["added_by", "task"]
 
+class TaskPartAdmin(admin.ModelAdmin):
+    list_display = ("task", "part_name", "part_id", "quantity_needed", "available_stock", "added_at")
+    search_fields = ("part_name", "part_id")
+    list_filter = ("task",)
+
 
 admin.site.register(TaskList)
 admin.site.register(Comment, CommentAdmin)

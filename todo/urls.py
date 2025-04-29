@@ -56,3 +56,12 @@ urlpatterns += [
     path('equipment/<int:pk>/edit/', views.EquipmentUpdateView.as_view(), name='equipment_edit'),
     path('equipment/<int:pk>/delete/', views.EquipmentDeleteView.as_view(), name='equipment_delete'),
 ]
+
+urlpatterns += [
+    path("inventree/part-search/", views.inventree_part_search, name="inventree_part_search"),
+    path("task/<int:task_id>/add-part/", views.add_task_part, name="add_task_part"),
+    path("task/<int:task_id>/parts/", views.get_task_parts, name="get_task_parts"),
+    path("task/<int:task_id>/issued-parts/", views.get_task_parts_history, name="get_task_parts_history"),
+    path("task/<int:task_id>/delete-part/<int:part_id>/", views.delete_task_part, name="delete_task_part"),
+    path("task/<int:task_id>/issue-parts/", views.issue_task_parts, name="issue_task_parts"),
+]
