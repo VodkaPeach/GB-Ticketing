@@ -119,6 +119,14 @@ DATABASES = {
         'HOST': '127.0.0.1',
         'PORT': '',
     },
+    'new': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'gtd',
+        'USER': 'you',
+        'PASSWORD': '',
+        'HOST': '127.0.0.1',
+        'PORT': '',
+    }
 }
 
 # Todo-specific settings

@@ -3,9 +3,10 @@
 {% block title %}{{ list_title }} Todo Lists{% endblock %}
 
 {% block content %}
-  <h1>Work Order Lists</h1>
+  <h1>Work Order Lists<br>工单列表</h1>
 
-  <p>{{ task_count }} tasks in {{ list_count }} list{{ list_count|pluralize }}</p>
+  <p>{{ task_count }} task in {{ list_count }} list{{ list_count|pluralize }}</p>
+  <p>共 {{ list_count }} 个列表， {{ task_count }}个工单</p>
 
   {% regroup lists by group as section_list %}
   {% for group in section_list %}
@@ -23,9 +24,9 @@
   <div class="mt-3">
     
     {% if user.is_staff %}
-      <a href="{% url 'todo:add_list' %}" class="btn btn-primary">Create new work order list</a>
+      <a href="{% url 'todo:add_list' %}" class="btn btn-primary">Create new work order list<br>创建新的工单列表</a>
     {% else %}
-      <a href="" class="btn btn-primary disabled">If you were staff, you could create a new list</a>
+      <a href="" class="btn btn-primary disabled">If you were staff, you could create a new list<br>只有管理员才可以创建工单列表</a>
     {% endif %}
       
   </div>

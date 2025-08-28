@@ -218,6 +218,7 @@ class TaskPart(models.Model):
     description = models.TextField(blank=True)
     available_stock = models.IntegerField()
     quantity_needed = models.IntegerField()
+    location = models.CharField(max_length=255, default="undefined")
 
     added_at = models.DateTimeField(auto_now_add=True)
 

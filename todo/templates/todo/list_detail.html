@@ -18,21 +18,22 @@
 
   {% if tasks %}
     {% if list_slug == "mine" %}
-      <h1>Tasks assigned to me (in all groups)</h1>
+      <h1>Tasks assigned to me (in all groups) 我的工作</h1>
     {% else %}
       <h1>{{ view_completed|yesno:"Completed tasks, Tasks" }} in "{{ task_list.name }}"</h1>
       <p><small><i>In workgroup "{{ task_list.group }}" - drag rows to set priorities.</i></small></p>
+      <p><small><i>隶属 "{{ task_list.group }}" - 拖动行以设置优先级</i></small></p>
     {% endif %}
 
       <table class="table" id="tasktable">
         <tr class="nodrop">
-          <th>Task</th>
-          <th>Equipment</th>
-          <th>Created</th>
-          <th>Due on</th>
-          <th>Owner</th>
-          <th>Assigned</th>
-          <th>Mark</th>
+          <th>Task<br>工作</th>
+          <th>Equipment<br>设备</th>
+          <th>Created<br>创建日期</th>
+          <th>Due on<br>到期日</th>
+          <th>Owner<br>创建人</th>
+          <th>Assigned<br>分配给</th>
+          <th>Mark<br>标记</th>
         </tr>
 
         {% for task in tasks %}
@@ -55,16 +56,16 @@
               {{ task.created_by }}
             </td>
             <td>
-              {% if task.assigned_to %}{{ task.assigned_to }}{% else %}Anyone{% endif %}
+              {% if task.assigned_to %}{{ task.assigned_to }}{% else %}Anyone 任何人{% endif %}
             </td>
             <td>
               <form method="post" action="{% url "todo:task_toggle_done" task.id %}" role="form">
                 {% csrf_token %}
                 <button class="btn btn-info btn-sm" type="submit" name="toggle_done">
                   {% if view_completed %}
-                    Not Done
+                    Not Done 未完成
                   {% else %}
-                    Done
+                    Done 完成
                   {% endif %}
                 </button>
               </form>

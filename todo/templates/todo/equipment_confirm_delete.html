@@ -1,10 +1,11 @@
 {% extends "todo/base.html" %}
 {% block content %}
-  <h2>Delete Equipment</h2>
+  <h2>Delete Equipment 删除设备</h2>
   <p>Are you sure you want to delete "{{ object }}"?</p>
+  <p>是否确认删除 "{{ object }}"?</p>
   <form method="post">
     {% csrf_token %}
-    <button type="submit" class="btn btn-danger">Confirm</button>
-    <a href="{% url 'todo:equipments' %}" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-danger">Confirm<br>确认</button>
+    <a href="{% url 'todo:equipments' %}" class="btn btn-secondary">Cancel<br>取消</a>
   </form>
 {% endblock %}

@@ -41,10 +41,11 @@ def add_task_part(request, task_id):
         task=task,
         part_id=part_id,
         defaults={
-            "part_name": data["name"],
+            "part_name": data.get("name", ""),
             "description": data.get("description", ""),
             "available_stock": data.get("available_stock", 0),
-            "quantity_needed": quantity
+            "quantity_needed": quantity,
+            "location":data.get("location",""),
         }
     )
     if not created:
@@ -64,6 +65,7 @@ def get_task_parts(request, task_id):
             {
                 "id": p.id,
                 "part_id": p.part_id,
+                "location": p.location,
                 "part_name": p.part_name,
                 "description": p.description,
                 "available_stock": float(p.available_stock),
@@ -75,7 +77,6 @@ def get_task_parts(request, task_id):
 def get_task_parts_history(request, task_id):
     task = get_object_or_404(Task, id=task_id)
     issue_record = task.issued_parts.all()
-    print(type(issue_record[0].issued_by.username),issue_record[0].issued_by.username )
     return JsonResponse({
         "record": [
             {
@@ -100,15 +101,18 @@ def get_stock_id(request, task_id):
     stock_id = []
     task = get_object_or_404(Task, id=task_id)
     task_parts = task.parts.all()
+    part_ids = [p.part_id for p in task_parts]
+    id_str = ",".join(map(str, part_ids))
     if task_parts.exists():
         headers = {
             'Authorization': 'Token inv-0d14c042de1a6519be4456759b476c968e5d8334-20250423',
         }
-        for p in task_parts:
-            response = requests.get(f'{INVENTREE_URL}stock/', params={"part": p.part_id}, headers=headers)
-            data = response.json()  # This is now the parsed list of stock items
-            if data:
-                stock_id.append({"id": data[0]['pk'], "qty": p.quantity_needed})  # Pick the first stock item and get its 'id'
+        response = requests.get(f'{INVENTREE_URL}stock/', params={"part__in": id_str}, headers=headers)
+        data = response.json()  # This is now the parsed list of stock items
+        if data:
+            for s in data:
+                stock_id.append({"id": s['pk'], "qty": s['quantity']})
+            for p in task_parts:
                 record = IssuedPart.objects.create(
                     task=task, 
                     part_id=p.part_id, 

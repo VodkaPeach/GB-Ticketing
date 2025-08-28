@@ -43,29 +43,29 @@
         <div class="collapse navbar-collapse" id="navbarCollapse">
           <ul class="navbar-nav mr-auto">
             {% if user.is_authenticated %}
-              <li class="nav-item"><a href="{% url 'todo:lists' %}" class="nav-link">Work Order Lists</a></li>
-              <li class="nav-item"><a href="{% url 'todo:mine' %}" class="nav-link">My Tasks</a></li>
-              <li class="nav-item"><a href="{% url 'todo:equipments' %}" class="nav-link">Equipments</a></li>
+              <li class="nav-item"><a href="{% url 'todo:lists' %}" class="nav-link">Work Order Lists<br>工单列表</a></li>
+              <li class="nav-item"><a href="{% url 'todo:mine' %}" class="nav-link">My Tasks<br>我的工作</a></li>
+              <li class="nav-item"><a href="{% url 'todo:equipments' %}" class="nav-link">Equipments<br>设备</a></li>
               <li class="nav-item">
-                <a href="#" class="nav-link" onclick="document.getElementById('logout-form').submit();">Log Out</a>
+                <a href="#" class="nav-link" onclick="document.getElementById('logout-form').submit();">Log Out<br>登出</a>
                 <form id="logout-form" method="post" action="{% url 'logout' %}" style="display: none;">
                     {% csrf_token %}
                 </form>
             </li>
               {# Simulate external user adding ticket #}
-              <li class="nav-item"><a href="{% url 'todo:external_add' %}" class="nav-link">File Ticket</a></li>
-              <li class="nav-item"><a href="{% url 'todo:import_csv' %}" class="nav-link">Import Work Order</a></li>
-              <li class="nav-item"><a href="{% url 'todo:import_equipment_csv' %}" class="nav-link">Import Equipment</a></li>
+              <li class="nav-item"><a href="{% url 'todo:external_add' %}" class="nav-link">File Ticket<br>提交问题</a></li>
+              <li class="nav-item"><a href="{% url 'todo:import_csv' %}" class="nav-link">Import Work Order<br>导入工单</a></li>
+              <li class="nav-item"><a href="{% url 'todo:import_equipment_csv' %}" class="nav-link">Import Equipment<br>导入设备</a></li>
 
             {% else %}
-              <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Log In</a></li>
+              <li class="nav-item"><a href="{% url 'login' %}" class="nav-link">Log In<br>登录</a></li>
             {% endif %}
           </ul>
 
           {% if user.is_authenticated %}
       		  <form class="form-inline mt-2 mt-md-0" action="{% url 'todo:search' %}" method="get" placeholder="Search" aria-label="Search">
               <input type="text" name="q" value="" class="form-control mr-sm-2" id="q">
-              <input type="submit" value="Search Tasks" class="btn btn-outline-success my-2 my-sm-0">
+              <input type="submit" value="Search Tasks搜索工作" class="btn btn-outline-success my-2 my-sm-0">
             </form>
           {% endif %}
 
@@ -74,7 +74,7 @@
     </header>
 
     <!-- Begin page content -->
-    <main role="main" class="container">
+    <main role="main" class="container" style="padding-top: 6rem;">
 
       {% if messages %}
         {% for message in messages %}

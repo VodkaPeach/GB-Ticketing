@@ -8,10 +8,15 @@
     This is the web-app that serves as the work-order and ticketing system for FCB & GBLC mechanics team. For technical issues & inquires, contact Tom Zha (<i style="text-decoration-color:blue">tomzha@leeli.com</i>)
   </p>
 
+  <p>
+    FCB & GBLC 工单系统，技术问题请咨询Tom Zha (<i style="text-decoration-color:blue">tomzha@leeli.com</i>)
+  </p>
+
   <div class="card mt-4">
       <div class="card-header">
           <h5>
             Current Funtionalities
+            支持的功能
           </h5>
       </div>
       <div class="card-body">
@@ -20,26 +25,24 @@
         </p>
         <ul>
         <li>
-            Create work order lists that serve different purposes
+            Create and manage work order lists that serve different purposes 创建和管理工单列表（例：GBLC日常维护）
         </li>
         <li>
-            Assign work order to specific personnel with due date
+            Assign work order to specific personnel with due date 创建并分配工单
         </li>
           <li>
-            Create tickets regarding machine issues
+            Create tickets regarding machine issues 提交故障问题
           </li>
           <li>
-            Add/edit/view/delete equipments
-          </li>
-          <li>
-            Associate work orders/tickets with specific equipments
+            Add/edit/view/delete equipments 管理设备列表
           </li>
         </ul>
         <p>
           {% if user.is_authenticated %}
             You are already logged in.
+            您已登录
           {% else %}
-            <a href="{% url 'login' %}" class="btn btn-primary">Log In</a>
+            <a href="{% url 'login' %}" class="btn btn-primary">Log In 登录</a>
           {% endif %}
         </p>
       </div>
